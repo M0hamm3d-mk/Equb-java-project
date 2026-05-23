@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.digitalequb.controller.PaymentController"
+            prefWidth="960"
+            prefHeight="640">
+
+    <top>
+        <VBox spacing="8">
+            <padding>
+                <Insets top="10" right="10" bottom="10" left="10"/>
+            </padding>
+            <Label text="Payment Management" style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+            <Label text="Submit payment proof (screenshot). Group Admin approves before it counts as paid."
+                   wrapText="true" style="-fx-text-fill: #555;"/>
+            <Label fx:id="messageLabel" visible="false" wrapText="true"/>
+        </VBox>
+    </top>
+
+    <left>
+        <VBox spacing="10" prefWidth="300" minWidth="300" maxWidth="300"
+              style="-fx-background-color: #f4f6f7;">
+            <padding>
+                <Insets top="12" right="12" bottom="12" left="12"/>
+            </padding>
+
+            <Label text="Submit Payment Proof" style="-fx-font-weight: bold;"/>
+
+            <GridPane hgap="10" vgap="8">
+                <columnConstraints>
+                    <javafx.scene.layout.ColumnConstraints minWidth="110"/>
+                    <javafx.scene.layout.ColumnConstraints hgrow="ALWAYS"/>
+                </columnConstraints>
+
+                <Label text="Group:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                <ComboBox fx:id="groupCombo" prefWidth="180" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+                <Label text="Round #:" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                <TextField fx:id="roundField" promptText="e.g. 1" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+                <Label text="Amount:" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                <TextField fx:id="amountField" promptText="Must match contribution" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+            </GridPane>
+
+            <Label text="Screenshot proof:"/>
+            <HBox spacing="8">
+                <Label fx:id="screenshotLabel" text="No file" wrapText="true" HBox.hgrow="ALWAYS"/>
+                <Button fx:id="browseScreenshotButton" text="Browse..."/>
+            </HBox>
+
+            <Button fx:id="submitPaymentButton" text="Submit for Approval" maxWidth="Infinity"
+                    style="-fx-background-color: #27ae60; -fx-text-fill: white;"/>
+
+            <Label text="Track Unpaid (approved only)" style="-fx-font-weight: bold;"/>
+            <HBox spacing="8">
+                <TextField fx:id="unpaidRoundField" promptText="Round #" prefWidth="100"/>
+                <Button fx:id="loadUnpaidButton" text="Load Unpaid"/>
+            </HBox>
+        </VBox>
+    </left>
+
+    <center>
+        <VBox spacing="8">
+            <padding>
+                <Insets top="10" right="10" bottom="10" left="10"/>
+            </padding>
+
+            <HBox spacing="8">
+                <Button fx:id="loadMyHistoryButton" text="My Payment History"/>
+                <Button fx:id="loadGroupHistoryButton" text="Group Payment History"/>
+            </HBox>
+
+            <Label text="Payment History" style="-fx-font-weight: bold;"/>
+            <TableView fx:id="historyTable" prefHeight="200">
+                <columns>
+                    <TableColumn fx:id="colHistoryGroup" text="Group" prefWidth="120"/>
+                    <TableColumn fx:id="colHistoryUser" text="User" prefWidth="100"/>
+                    <TableColumn fx:id="colHistoryRound" text="Round" prefWidth="55"/>
+                    <TableColumn fx:id="colHistoryAmount" text="Amount" prefWidth="80"/>
+                    <TableColumn fx:id="colHistoryApproval" text="Approval" prefWidth="90"/>
+                    <TableColumn fx:id="colHistoryStatus" text="Status" prefWidth="80"/>
+                    <TableColumn fx:id="colHistoryDate" text="Date" prefWidth="120"/>
+                </columns>
+            </TableView>
+
+            <VBox fx:id="adminPanel" spacing="8" visible="false" managed="false">
+                <Label text="Pending Payments (Group Admin)" style="-fx-font-weight: bold;"/>
+                <HBox spacing="8">
+                    <Button fx:id="openScreenshotButton" text="Open Screenshot"/>
+                    <Button fx:id="approvePaymentButton" text="Approve"
+                            style="-fx-background-color: #27ae60; -fx-text-fill: white;"/>
+                    <Button fx:id="rejectPaymentButton" text="Reject"
+                            style="-fx-background-color: #c0392b; -fx-text-fill: white;"/>
+                </HBox>
+                <TableView fx:id="pendingPaymentsTable" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="colPendingUser" text="User" prefWidth="110"/>
+                        <TableColumn fx:id="colPendingGroup" text="Group" prefWidth="110"/>
+                        <TableColumn fx:id="colPendingRound" text="Round" prefWidth="55"/>
+                        <TableColumn fx:id="colPendingAmount" text="Amount" prefWidth="80"/>
+                        <TableColumn fx:id="colPendingDate" text="Submitted" prefWidth="120"/>
+                    </columns>
+                </TableView>
+            </VBox>
+        </VBox>
+    </center>
+
+    <bottom>
+        <VBox spacing="6">
+            <padding>
+                <Insets top="10" right="10" bottom="10" left="10"/>
+            </padding>
+            <Label text="Unpaid Members (no approved payment for round)" style="-fx-font-weight: bold;"/>
+            <TableView fx:id="unpaidTable" prefHeight="140">
+                <columns>
+                    <TableColumn fx:id="colUnpaidUsername" text="Username" prefWidth="140"/>
+                    <TableColumn fx:id="colUnpaidName" text="Full Name" prefWidth="180"/>
+                    <TableColumn fx:id="colUnpaidEmail" text="Email" prefWidth="220"/>
+                </columns>
+            </TableView>
+        </VBox>
+    </bottom>
+</BorderPane>

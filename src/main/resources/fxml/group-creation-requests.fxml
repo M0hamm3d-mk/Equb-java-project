@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.digitalequb.controller.GroupCreationRequestController"
+            prefWidth="960"
+            prefHeight="640">
+
+    <top>
+        <VBox spacing="8">
+            <padding>
+                <Insets top="10" right="10" bottom="10" left="10"/>
+            </padding>
+            <Label text="Group Creation Requests" style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+            <Label text="Members submit requests with National ID and application letter. System Admin approves to create the group."
+                   wrapText="true" style="-fx-text-fill: #555;"/>
+            <HBox spacing="8">
+                <Button fx:id="refreshButton" text="Refresh"/>
+            </HBox>
+            <Label fx:id="messageLabel" visible="false" wrapText="true"/>
+        </VBox>
+    </top>
+
+    <center>
+        <SplitPane dividerPositions="0.45">
+            <VBox fx:id="memberSubmitPanel" spacing="8">
+                <padding>
+                    <Insets top="10" right="10" bottom="10" left="10"/>
+                </padding>
+                <Label text="Submit New Group Request" style="-fx-font-weight: bold;"/>
+                <Label text="Group name:"/>
+                <TextField fx:id="groupNameField" promptText="e.g. Teachers Savings"/>
+                <Label text="Description:"/>
+                <TextArea fx:id="descriptionArea" promptText="Purpose of the group" prefRowCount="2"/>
+                <Label text="Contribution amount:"/>
+                <TextField fx:id="contributionField" promptText="e.g. 500"/>
+                <Label text="Max members:"/>
+                <TextField fx:id="maxMembersField" promptText="e.g. 10"/>
+                <Label text="Application letter:"/>
+                <TextArea fx:id="applicationLetterArea" promptText="Explain why you want to create this group"
+                          prefRowCount="4"/>
+                <Label text="National ID / supporting document:"/>
+                <HBox spacing="8">
+                    <Label fx:id="nationalIdLabel" text="No file selected" wrapText="true" HBox.hgrow="ALWAYS"/>
+                    <Button fx:id="browseNationalIdButton" text="Browse..."/>
+                </HBox>
+                <Button fx:id="submitRequestButton" text="Submit Request"
+                        style="-fx-background-color: #27ae60; -fx-text-fill: white;"/>
+                <Label text="My Requests" style="-fx-font-weight: bold;"/>
+                <TableView fx:id="myRequestsTable" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="colMyGroupName" text="Group Name" prefWidth="140"/>
+                        <TableColumn fx:id="colMyStatus" text="Status" prefWidth="90"/>
+                        <TableColumn fx:id="colMyDate" text="Submitted" prefWidth="130"/>
+                    </columns>
+                </TableView>
+            </VBox>
+
+            <VBox fx:id="adminReviewPanel" spacing="8" visible="false" managed="false">
+                <padding>
+                    <Insets top="10" right="10" bottom="10" left="10"/>
+                </padding>
+                <Label text="Pending Requests (System Admin)" style="-fx-font-weight: bold;"/>
+                <HBox spacing="8">
+                    <Button fx:id="openNationalIdButton" text="Open National ID"/>
+                    <Button fx:id="viewLetterButton" text="View Application Letter"/>
+                    <Button fx:id="approveButton" text="Approve"
+                            style="-fx-background-color: #27ae60; -fx-text-fill: white;"/>
+                    <Button fx:id="rejectButton" text="Reject"
+                            style="-fx-background-color: #c0392b; -fx-text-fill: white;"/>
+                </HBox>
+                <TableView fx:id="pendingTable" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="colPendingRequester" text="Requester" prefWidth="140"/>
+                        <TableColumn fx:id="colPendingGroupName" text="Group Name" prefWidth="140"/>
+                        <TableColumn fx:id="colPendingContribution" text="Contribution" prefWidth="100"/>
+                        <TableColumn fx:id="colPendingDate" text="Submitted" prefWidth="130"/>
+                    </columns>
+                </TableView>
+            </VBox>
+        </SplitPane>
+    </center>
+</BorderPane>

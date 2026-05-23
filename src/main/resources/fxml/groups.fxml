@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.digitalequb.controller.GroupController"
+            prefWidth="960"
+            prefHeight="640">
+
+    <top>
+        <VBox spacing="8">
+            <padding>
+                <Insets top="10" right="10" bottom="10" left="10"/>
+            </padding>
+            <Label text="Equb Group Management" style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+            <Label fx:id="appAdminBadge" visible="false" managed="false"
+                   text="App Admin — full control over all groups"
+                   style="-fx-text-fill: #c0392b; -fx-font-weight: bold;"/>
+            <HBox spacing="8">
+                <TextField fx:id="searchField" promptText="Search by group name or description" prefWidth="350"/>
+                <Button fx:id="searchButton" text="Search"/>
+                <Button fx:id="refreshButton" text="Refresh All"/>
+            </HBox>
+            <Label fx:id="messageLabel" visible="false" wrapText="true"/>
+        </VBox>
+    </top>
+
+    <left>
+        <VBox spacing="8" prefWidth="260" minWidth="260" maxWidth="260"
+              style="-fx-background-color: #f4f6f7;">
+            <padding>
+                <Insets top="10" right="10" bottom="10" left="10"/>
+            </padding>
+            <Label text="Edit Group (manage)" style="-fx-font-weight: bold;"/>
+            <Label fx:id="createInfoLabel" wrapText="true"
+                   text="New groups: use Group Requests in the sidebar (National ID + application letter required)."
+                   style="-fx-text-fill: #555; -fx-font-size: 11px;"/>
+            <Label text="Group name:"/>
+            <TextField fx:id="groupNameField" promptText="e.g. Family Savings"/>
+            <Label text="Description:"/>
+            <TextArea fx:id="descriptionArea" promptText="Optional description" prefRowCount="3"/>
+            <Label text="Contribution amount:"/>
+            <TextField fx:id="contributionField" promptText="e.g. 500"/>
+            <Label text="Max members:"/>
+            <TextField fx:id="maxMembersField" promptText="e.g. 10"/>
+            <Button fx:id="createButton" text="Create Group" maxWidth="Infinity" visible="false" managed="false"
+                    style="-fx-background-color: #27ae60; -fx-text-fill: white;"/>
+            <Button fx:id="updateGroupButton" text="Update Selected Group" maxWidth="Infinity" visible="false" managed="false"
+                    style="-fx-background-color: #2980b9; -fx-text-fill: white;"/>
+            <Button fx:id="deleteGroupButton" text="Delete Selected Group" maxWidth="Infinity" visible="false" managed="false"
+                    style="-fx-background-color: #c0392b; -fx-text-fill: white;"/>
+        </VBox>
+    </left>
+
+    <center>
+        <VBox spacing="8">
+            <padding>
+                <Insets top="10" right="10" bottom="10" left="10"/>
+            </padding>
+            <HBox spacing="8">
+                <Button fx:id="joinButton" text="Request to Join"/>
+                <Button fx:id="viewMembersButton" text="View Members"/>
+                <Button fx:id="removeMemberButton" text="Remove Selected Member" visible="false" managed="false"
+                        style="-fx-background-color: #e67e22; -fx-text-fill: white;"/>
+            </HBox>
+            <TableView fx:id="groupsTable" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colName" text="Group Name" prefWidth="180"/>
+                    <TableColumn fx:id="colContribution" text="Contribution" prefWidth="110"/>
+                    <TableColumn fx:id="colMembers" text="Members" prefWidth="90"/>
+                    <TableColumn fx:id="colCreatedBy" text="Created By (User ID)" prefWidth="140"/>
+                </columns>
+            </TableView>
+        </VBox>
+    </center>
+
+    <bottom>
+        <VBox spacing="6">
+            <padding>
+                <Insets top="10" right="10" bottom="10" left="10"/>
+            </padding>
+            <Label text="Group Members" style="-fx-font-weight: bold;"/>
+            <TableView fx:id="membersTable" prefHeight="180">
+                <columns>
+                    <TableColumn fx:id="colMemberUsername" text="Username" prefWidth="120"/>
+                    <TableColumn fx:id="colMemberName" text="Full Name" prefWidth="160"/>
+                    <TableColumn fx:id="colMemberEmail" text="Email" prefWidth="200"/>
+                    <TableColumn fx:id="colMemberRole" text="Group Role" prefWidth="120"/>
+                </columns>
+            </TableView>
+        </VBox>
+    </bottom>
+</BorderPane>
