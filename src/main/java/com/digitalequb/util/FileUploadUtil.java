@@ -16,7 +16,8 @@ public final class FileUploadUtil {
     public enum UploadCategory {
         NATIONAL_ID("uploads/national_ids"),
         PAYMENT_PROOF("uploads/payment_proofs"),
-        GROUP_REQUEST("uploads/group_requests");
+        GROUP_REQUEST("uploads/group_requests"),
+        CHAT_FILE("uploads/chat_files");
 
         private final String folder;
 
@@ -31,10 +32,17 @@ public final class FileUploadUtil {
 
     private static final Set<String> ALLOWED_EXTENSIONS = Set.of("jpg", "jpeg", "png", "pdf");
 
+    private static final Set<String> CHAT_ALLOWED_EXTENSIONS =
+            Set.of("jpg", "jpeg", "png", "pdf", "doc", "docx", "txt", "zip");
+
     private FileUploadUtil() {}
 
     public static String save(Path sourceFile, UploadCategory category, long ownerUserId) throws IOException {
-        validateSourceFile(sourceFile);
+        if (category == UploadCategory.CHAT_FILE) {
+            validateChatFile(sourceFile);
+        } else {
+            validateSourceFile(sourceFile);
+        }
 
         String extension = getExtension(sourceFile.getFileName().toString());
         String storedName = "user_" + ownerUserId + "_" + System.currentTimeMillis()
@@ -49,7 +57,17 @@ public final class FileUploadUtil {
         return category.folder() + "/" + storedName;
     }
 
+    public static void validateChatFile(Path sourceFile) throws IOException {
+        validateFile(sourceFile, CHAT_ALLOWED_EXTENSIONS,
+                "Allowed chat file types: JPG, JPEG, PNG, PDF, DOC, DOCX, TXT, ZIP.");
+    }
+
     public static void validateSourceFile(Path sourceFile) throws IOException {
+        validateFile(sourceFile, ALLOWED_EXTENSIONS, "Allowed file types: JPG, JPEG, PNG, PDF.");
+    }
+
+    private static void validateFile(Path sourceFile, Set<String> allowedExtensions, String typeMessage)
+            throws IOException {
         if (sourceFile == null || !Files.isRegularFile(sourceFile)) {
             throw new IOException("Please select a valid file.");
         }
@@ -64,8 +82,8 @@ public final class FileUploadUtil {
         }
 
         String extension = getExtension(sourceFile.getFileName().toString());
-        if (!ALLOWED_EXTENSIONS.contains(extension)) {
-            throw new IOException("Allowed file types: JPG, JPEG, PNG, PDF.");
+        if (!allowedExtensions.contains(extension)) {
+            throw new IOException(typeMessage);
         }
     }
 

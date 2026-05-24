@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.geometry.Pos?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Rectangle?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.digitalequb.controller.WelcomeController"
+            styleClass="welcome-root"
+            prefWidth="1100"
+            prefHeight="720"
+            minWidth="900"
+            minHeight="600">
+
+    <top>
+        <HBox styleClass="welcome-top-bar" alignment="CENTER_LEFT" spacing="16">
+            <VBox spacing="2">
+                <Label text="Digital Equb" styleClass="welcome-brand"/>
+                <Label text="Ethiopian digital savings · Equb reimagined" styleClass="welcome-tagline-small"/>
+            </VBox>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button fx:id="topLoginButton" text="Login" styleClass="btn-ghost-light"/>
+            <Button fx:id="topRegisterButton" text="Register" styleClass="btn-primary"/>
+        </HBox>
+    </top>
+
+    <center>
+        <ScrollPane fx:id="mainScroll" fitToWidth="true" styleClass="welcome-scroll">
+            <VBox spacing="0">
+
+                <!-- Hero -->
+                <StackPane styleClass="welcome-hero" minHeight="420" prefHeight="420">
+                    <ImageView fx:id="heroBackgroundImage" fitWidth="1200" fitHeight="420" preserveRatio="false"/>
+                    <Rectangle width="2000" height="520" styleClass="welcome-hero-overlay"/>
+                    <VBox fx:id="heroContent" alignment="CENTER_LEFT" spacing="18" maxWidth="720">
+                        <padding>
+                            <Insets top="48" right="48" bottom="48" left="56"/>
+                        </padding>
+                        <Label text="🇪🇹 Trusted Equb for modern Ethiopia" styleClass="welcome-hero-badge"/>
+                        <Label text="Save together. Grow together." styleClass="welcome-hero-title"/>
+                        <Label text="Digital Equb brings Ethiopia’s time-honored equb tradition into a secure, transparent desktop platform — manage groups, contributions, rounds, and approvals with confidence."
+                               styleClass="welcome-hero-subtitle"/>
+                        <HBox spacing="14" alignment="CENTER_LEFT">
+                            <Button fx:id="heroLoginButton" text="Login to your account" styleClass="btn-primary"/>
+                            <Button fx:id="heroRegisterButton" text="Create free account" styleClass="btn-hero-outline"/>
+                        </HBox>
+                    </VBox>
+                </StackPane>
+
+                <!-- About -->
+                <HBox styleClass="welcome-section" spacing="40" alignment="CENTER_LEFT">
+                    <VBox spacing="14" maxWidth="520" HBox.hgrow="ALWAYS">
+                        <Label text="About Digital Equb" styleClass="section-title"/>
+                        <Label text="Equb (እቁብ) has powered Ethiopian communities for generations — rotating savings that build trust, discipline, and shared prosperity. Digital Equb honors that heritage with modern fintech clarity: role-based dashboards, verified join requests, payment proof workflows, group chat, and admin oversight."
+                               styleClass="section-subtitle"/>
+                        <Label text="Built for members, group admins, and system administrators — one platform, full transparency."
+                               style="-fx-font-size: 13px; -fx-text-fill: #1C1C1E; -fx-font-weight: bold; -fx-wrap-text: true;"/>
+                    </VBox>
+                    <StackPane styleClass="about-image-frame" minWidth="320" prefWidth="380" maxWidth="420"
+                               minHeight="240" prefHeight="260">
+                        <ImageView fx:id="aboutImage" fitWidth="380" fitHeight="260" preserveRatio="true"/>
+                    </StackPane>
+                </HBox>
+
+                <!-- Features -->
+                <VBox styleClass="welcome-section-alt" spacing="28" alignment="TOP_CENTER">
+                    <VBox spacing="8" alignment="CENTER">
+                        <Label text="Platform features" styleClass="section-title"/>
+                        <Label text="Everything you need to run a fair, auditable equb — from first join request to final payout round."
+                               styleClass="section-subtitle" maxWidth="640" alignment="CENTER"/>
+                    </VBox>
+                    <FlowPane fx:id="featuresFlow" hgap="20" vgap="20" alignment="CENTER"
+                              prefWrapLength="900">
+                        <VBox styleClass="feature-card" spacing="10" alignment="TOP_LEFT">
+                            <Label text="👥" styleClass="feature-icon"/>
+                            <Label text="Group management" styleClass="feature-title"/>
+                            <Label text="Create or request groups, track members, and manage contributions with clear roles."
+                                   styleClass="feature-desc"/>
+                        </VBox>
+                        <VBox styleClass="feature-card" spacing="10" alignment="TOP_LEFT">
+                            <Label text="✅" styleClass="feature-icon"/>
+                            <Label text="Approval workflows" styleClass="feature-title"/>
+                            <Label text="Join requests with National ID, payment screenshots, and group creation requests — all reviewable."
+                                   styleClass="feature-desc"/>
+                        </VBox>
+                        <VBox styleClass="feature-card" spacing="10" alignment="TOP_LEFT">
+                            <Label text="💳" styleClass="feature-icon"/>
+                            <Label text="Payments &amp; rounds" styleClass="feature-title"/>
+                            <Label text="Track pending and approved payments, run fair rounds, and see who is eligible at a glance."
+                                   styleClass="feature-desc"/>
+                        </VBox>
+                        <VBox styleClass="feature-card" spacing="10" alignment="TOP_LEFT">
+                            <Label text="💬" styleClass="feature-icon"/>
+                            <Label text="Group chat" styleClass="feature-title"/>
+                            <Label text="Stay connected with your equb members — messages and file sharing in one place."
+                                   styleClass="feature-desc"/>
+                        </VBox>
+                        <VBox styleClass="feature-card" spacing="10" alignment="TOP_LEFT">
+                            <Label text="🔔" styleClass="feature-icon"/>
+                            <Label text="Notifications" styleClass="feature-title"/>
+                            <Label text="Real-time updates when requests are approved, payments verified, or rounds advance."
+                                   styleClass="feature-desc"/>
+                        </VBox>
+                        <VBox styleClass="feature-card" spacing="10" alignment="TOP_LEFT">
+                            <Label text="🛡️" styleClass="feature-icon"/>
+                            <Label text="Secure profiles" styleClass="feature-title"/>
+                            <Label text="Update your profile, change passwords, and keep account details under your control."
+                                   styleClass="feature-desc"/>
+                        </VBox>
+                    </FlowPane>
+                </VBox>
+
+                <!-- Cultural gallery -->
+                <VBox styleClass="welcome-section-dark" spacing="24" alignment="TOP_CENTER">
+                    <VBox spacing="8" alignment="CENTER">
+                        <Label text="Rooted in Ethiopian community" styleClass="section-title"/>
+                        <Label text="From coffee ceremony warmth to skyline ambition — equb is culture, trust, and progress."
+                               styleClass="section-subtitle" maxWidth="640" alignment="CENTER"/>
+                    </VBox>
+                    <HBox spacing="18" alignment="CENTER">
+                        <StackPane styleClass="gallery-card">
+                            <ImageView fx:id="galleryCoffeeImage" fitWidth="240" fitHeight="180" preserveRatio="false"/>
+                            <StackPane alignment="BOTTOM_CENTER">
+                                <Label text="Coffee &amp; connection" styleClass="gallery-caption" maxWidth="240"/>
+                            </StackPane>
+                        </StackPane>
+                        <StackPane styleClass="gallery-card">
+                            <ImageView fx:id="galleryCultureImage" fitWidth="240" fitHeight="180" preserveRatio="false"/>
+                            <StackPane alignment="BOTTOM_CENTER">
+                                <Label text="Heritage &amp; tradition" styleClass="gallery-caption" maxWidth="240"/>
+                            </StackPane>
+                        </StackPane>
+                        <StackPane styleClass="gallery-card">
+                            <ImageView fx:id="galleryCommunityImage" fitWidth="240" fitHeight="180" preserveRatio="false"/>
+                            <StackPane alignment="BOTTOM_CENTER">
+                                <Label text="Community equb" styleClass="gallery-caption" maxWidth="240"/>
+                            </StackPane>
+                        </StackPane>
+                        <StackPane styleClass="gallery-card">
+                            <ImageView fx:id="gallerySkylineImage" fitWidth="240" fitHeight="180" preserveRatio="false"/>
+                            <StackPane alignment="BOTTOM_CENTER">
+                                <Label text="Addis Ababa skyline" styleClass="gallery-caption" maxWidth="240"/>
+                            </StackPane>
+                        </StackPane>
+                    </HBox>
+                </VBox>
+
+                <!-- Footer -->
+                <VBox styleClass="welcome-footer" spacing="10" alignment="CENTER">
+                    <Label text="Digital Equb System" styleClass="welcome-footer-accent"/>
+                    <Label text="© 2026 Digital Equb · Ethiopian-inspired community savings platform"
+                           styleClass="welcome-footer-text"/>
+                    <Label text="Desktop application · JavaFX · Secure local database"
+                           styleClass="welcome-footer-text"/>
+                </VBox>
+
+            </VBox>
+        </ScrollPane>
+    </center>
+</BorderPane>

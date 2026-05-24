@@ -29,6 +29,9 @@ public class LoginController {
     @FXML
     private Hyperlink registerLink;
 
+    @FXML
+    private Hyperlink homeLink;
+
     private Stage stage;
     private final UserService userService = new UserService();
 
@@ -41,6 +44,7 @@ public class LoginController {
         hideError();
         loginButton.setOnAction(event -> handleLogin());
         registerLink.setOnAction(event -> openRegister());
+        homeLink.setOnAction(event -> openWelcome());
     }
 
     private void handleLogin() {
@@ -64,14 +68,26 @@ public class LoginController {
             result.controller().setStage(stage);
             stage.setTitle("Digital Equb - Register");
             stage.getScene().setRoot(result.root());
+            com.digitalequb.util.UiStyles.applyAuth(stage.getScene());
         } catch (Exception ex) {
             showError("Could not open registration screen.");
         }
     }
 
+    private void openWelcome() {
+        try {
+            SceneNavigator.openWelcome(stage);
+        } catch (Exception ex) {
+            showError("Could not return to home.");
+        }
+    }
+
     private void showError(String message) {
         errorLabel.setText(message);
-        errorLabel.setStyle("-fx-text-fill: red;");
+        errorLabel.getStyleClass().removeAll("auth-success");
+        if (!errorLabel.getStyleClass().contains("auth-error")) {
+            errorLabel.getStyleClass().add("auth-error");
+        }
         errorLabel.setVisible(true);
     }
 

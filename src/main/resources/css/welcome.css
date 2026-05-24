@@ -1,0 +1,192 @@
+/* Welcome / landing page */
+
+.welcome-root {
+    -fx-background-color: #F5F5F7;
+}
+
+.welcome-top-bar {
+    -fx-background-color: linear-gradient(to right, #1C1C1E, #2A2A2D);
+    -fx-padding: 14 28 14 28;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.25), 10, 0.3, 0, 2);
+}
+
+.welcome-brand {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #FFBF00;
+}
+
+.welcome-tagline-small {
+    -fx-font-size: 11px;
+    -fx-text-fill: #B0B0B5;
+}
+
+.welcome-scroll {
+    -fx-background-color: transparent;
+    -fx-background: transparent;
+    -fx-border-color: transparent;
+}
+
+.welcome-scroll > .viewport {
+    -fx-background-color: transparent;
+}
+
+.welcome-scroll .scroll-bar:vertical {
+    -fx-background-color: transparent;
+}
+
+.welcome-scroll .scroll-bar:vertical .thumb {
+    -fx-background-color: rgba(255, 191, 0, 0.45);
+    -fx-background-radius: 6;
+}
+
+.welcome-hero {
+    -fx-min-height: 420;
+    -fx-pref-height: 420;
+    -fx-max-height: 520;
+}
+
+.welcome-hero-overlay {
+    -fx-fill: linear-gradient(to bottom, rgba(28, 28, 30, 0.55), rgba(28, 28, 30, 0.88));
+}
+
+.welcome-hero-title {
+    -fx-font-size: 38px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.5), 8, 0.4, 0, 2);
+}
+
+.welcome-hero-subtitle {
+    -fx-font-size: 16px;
+    -fx-text-fill: #F0F0F2;
+    -fx-wrap-text: true;
+    -fx-max-width: 620;
+    -fx-line-spacing: 4;
+}
+
+.btn-hero-outline {
+    -fx-background-color: transparent;
+    -fx-text-fill: white;
+    -fx-border-color: rgba(255, 255, 255, 0.85);
+    -fx-border-width: 2;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-font-weight: bold;
+    -fx-font-size: 14px;
+    -fx-padding: 10 26 10 26;
+    -fx-cursor: hand;
+}
+
+.btn-hero-outline:hover {
+    -fx-background-color: rgba(255, 255, 255, 0.14);
+}
+
+.welcome-hero-badge {
+    -fx-background-color: rgba(255, 191, 0, 0.22);
+    -fx-text-fill: #FFBF00;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-padding: 6 14 6 14;
+    -fx-background-radius: 20;
+    -fx-border-color: rgba(255, 191, 0, 0.5);
+    -fx-border-radius: 20;
+    -fx-border-width: 1;
+}
+
+.welcome-section {
+    -fx-background-color: transparent;
+    -fx-padding: 48 40 48 40;
+}
+
+.welcome-section-alt {
+    -fx-background-color: linear-gradient(to bottom, #FFFFFF, #F5F5F7);
+    -fx-padding: 48 40 48 40;
+}
+
+.welcome-section-dark {
+    -fx-background-color: linear-gradient(to right, #1C1C1E, #2A2A2D);
+    -fx-padding: 48 40 48 48;
+}
+
+.welcome-section-dark .section-title {
+    -fx-text-fill: white;
+}
+
+.welcome-section-dark .section-subtitle {
+    -fx-text-fill: #B8B8BE;
+}
+
+.feature-card {
+    -fx-background-color: white;
+    -fx-background-radius: 16;
+    -fx-border-color: #E8E8ED;
+    -fx-border-radius: 16;
+    -fx-border-width: 1;
+    -fx-padding: 24;
+    -fx-min-width: 220;
+    -fx-pref-width: 260;
+    -fx-max-width: 300;
+    -fx-effect: dropshadow(gaussian, rgba(28, 28, 30, 0.07), 14, 0.25, 0, 5);
+}
+
+.feature-card:hover {
+    -fx-border-color: #FFBF00;
+    -fx-effect: dropshadow(gaussian, rgba(255, 191, 0, 0.25), 16, 0.35, 0, 6);
+}
+
+.feature-icon {
+    -fx-font-size: 28px;
+    -fx-padding: 0 0 8 0;
+}
+
+.feature-title {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1C1C1E;
+}
+
+.feature-desc {
+    -fx-font-size: 13px;
+    -fx-text-fill: #6B6B70;
+    -fx-wrap-text: true;
+}
+
+.gallery-card {
+    -fx-background-radius: 14;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.2), 12, 0.3, 0, 4);
+    -fx-min-width: 200;
+    -fx-pref-width: 240;
+    -fx-min-height: 160;
+    -fx-pref-height: 180;
+}
+
+.gallery-caption {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+    -fx-padding: 8 12 8 12;
+    -fx-background-color: rgba(28, 28, 30, 0.72);
+    -fx-background-radius: 0 0 14 14;
+}
+
+.welcome-footer {
+    -fx-background-color: #1C1C1E;
+    -fx-padding: 32 40 32 40;
+}
+
+.welcome-footer-text {
+    -fx-text-fill: #9A9AA0;
+    -fx-font-size: 12px;
+}
+
+.welcome-footer-accent {
+    -fx-text-fill: #FFBF00;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+}
+
+.about-image-frame {
+    -fx-background-radius: 16;
+    -fx-effect: dropshadow(gaussian, rgba(28, 28, 30, 0.15), 16, 0.3, 0, 6);
+}

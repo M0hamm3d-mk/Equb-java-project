@@ -111,7 +111,7 @@ public class JoinRequestService {
         try {
             return requestDAO.findMyRequests(requireLoggedInUser().getId());
         } catch (SQLException e) {
-            throw new JoinRequestException("Failed to load your requests.");
+            throw mapSqlException("Could not load your join requests", e);
         }
     }
 
@@ -123,7 +123,7 @@ public class JoinRequestService {
             }
             return requestDAO.findPendingForGroupAdmin(user.getId());
         } catch (SQLException e) {
-            throw new JoinRequestException("Failed to load pending requests.");
+            throw mapSqlException("Could not load pending join requests", e);
         }
     }
 
@@ -131,7 +131,7 @@ public class JoinRequestService {
         try {
             return requestDAO.findGroupsNotMember(requireLoggedInUser().getId());
         } catch (SQLException e) {
-            throw new JoinRequestException("Failed to load groups.");
+            throw mapSqlException("Could not load groups", e);
         }
     }
 
@@ -139,7 +139,7 @@ public class JoinRequestService {
         try {
             return requestDAO.findNotifications(requireLoggedInUser().getId());
         } catch (SQLException e) {
-            throw new JoinRequestException("Failed to load notifications.");
+            throw mapSqlException("Could not load notifications", e);
         }
     }
 
@@ -147,7 +147,7 @@ public class JoinRequestService {
         try {
             return requestDAO.countUnreadNotifications(requireLoggedInUser().getId());
         } catch (SQLException e) {
-            throw new JoinRequestException("Failed to count notifications.");
+            throw mapSqlException("Could not count notifications", e);
         }
     }
 
@@ -193,5 +193,14 @@ public class JoinRequestService {
     private User requireLoggedInUser() throws JoinRequestException {
         return SessionManager.getInstance().getCurrentUser()
                 .orElseThrow(() -> new JoinRequestException("You must be logged in."));
+    }
+
+    private JoinRequestException mapSqlException(String action, SQLException e) {
+        String detail = e.getMessage() != null ? e.getMessage() : "Unknown database error";
+        if (detail.contains("national_id_file_path") && detail.contains("Unknown column")) {
+            return new JoinRequestException(
+                    "Database needs an update. Run database/apply_missing_tables.sql in phpMyAdmin.");
+        }
+        return new JoinRequestException(action + ". " + detail);
     }
 }

@@ -9,6 +9,7 @@ import com.digitalequb.util.DatabaseConnection;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
+import java.sql.ResultSetMetaData;
 import java.sql.SQLException;
 import java.sql.Statement;
 import java.sql.Timestamp;
@@ -52,7 +53,7 @@ public class JoinRequestDAO {
             """;
 
     private static final String FIND_BY_ID = """
-            SELECT """ + REQUEST_COLUMNS + """
+            SELECT """ + " " + REQUEST_COLUMNS + """
             FROM join_requests jr
             INNER JOIN users u ON u.id = jr.user_id
             INNER JOIN equb_groups g ON g.id = jr.group_id
@@ -60,7 +61,7 @@ public class JoinRequestDAO {
             """;
 
     private static final String MY_REQUESTS = """
-            SELECT """ + REQUEST_COLUMNS + """
+            SELECT """ + " " + REQUEST_COLUMNS + """
             FROM join_requests jr
             INNER JOIN users u ON u.id = jr.user_id
             INNER JOIN equb_groups g ON g.id = jr.group_id
@@ -69,7 +70,7 @@ public class JoinRequestDAO {
             """;
 
     private static final String PENDING_FOR_GROUP_ADMIN = """
-            SELECT """ + REQUEST_COLUMNS + """
+            SELECT """ + " " + REQUEST_COLUMNS + """
             FROM join_requests jr
             INNER JOIN users u ON u.id = jr.user_id
             INNER JOIN equb_groups g ON g.id = jr.group_id
@@ -81,7 +82,7 @@ public class JoinRequestDAO {
             """;
 
     private static final String PENDING_FOR_APP_ADMIN = """
-            SELECT """ + REQUEST_COLUMNS + """
+            SELECT """ + " " + REQUEST_COLUMNS + """
             FROM join_requests jr
             INNER JOIN users u ON u.id = jr.user_id
             INNER JOIN equb_groups g ON g.id = jr.group_id
@@ -343,7 +344,7 @@ public class JoinRequestDAO {
         request.setId(rs.getLong("id"));
         request.setUserId(rs.getLong("user_id"));
         request.setGroupId(rs.getLong("group_id"));
-        request.setStatus(JoinRequestStatus.valueOf(rs.getString("status")));
+        request.setStatus(parseStatus(rs.getString("status")));
         Timestamp ts = rs.getTimestamp("request_date");
         if (ts != null) {
             request.setRequestDate(ts.toLocalDateTime());
@@ -351,13 +352,41 @@ public class JoinRequestDAO {
         request.setUsername(rs.getString("username"));
         request.setUserFullName(rs.getString("user_full_name"));
         request.setGroupName(rs.getString("group_name"));
-        request.setNationalIdFilePath(rs.getString("national_id_file_path"));
-        request.setAdminReviewMessage(rs.getString("admin_review_message"));
-        Timestamp reviewedAt = rs.getTimestamp("reviewed_at");
-        if (reviewedAt != null) {
-            request.setReviewedAt(reviewedAt.toLocalDateTime());
+
+        if (hasColumn(rs, "national_id_file_path")) {
+            request.setNationalIdFilePath(rs.getString("national_id_file_path"));
+        }
+        if (hasColumn(rs, "admin_review_message")) {
+            request.setAdminReviewMessage(rs.getString("admin_review_message"));
+        }
+        if (hasColumn(rs, "reviewed_at")) {
+            Timestamp reviewedAt = rs.getTimestamp("reviewed_at");
+            if (reviewedAt != null) {
+                request.setReviewedAt(reviewedAt.toLocalDateTime());
+            }
         }
         return request;
+    }
+
+    private JoinRequestStatus parseStatus(String status) {
+        if (status == null || status.isBlank()) {
+            return JoinRequestStatus.PENDING;
+        }
+        try {
+            return JoinRequestStatus.valueOf(status.trim().toUpperCase());
+        } catch (IllegalArgumentException ex) {
+            return JoinRequestStatus.PENDING;
+        }
+    }
+
+    private boolean hasColumn(ResultSet rs, String columnLabel) throws SQLException {
+        ResultSetMetaData meta = rs.getMetaData();
+        for (int i = 1; i <= meta.getColumnCount(); i++) {
+            if (columnLabel.equalsIgnoreCase(meta.getColumnLabel(i))) {
+                return true;
+            }
+        }
+        return false;
     }
 
     private EqubGroup mapGroup(ResultSet rs) throws SQLException {

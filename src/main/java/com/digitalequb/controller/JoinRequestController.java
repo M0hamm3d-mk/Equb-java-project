@@ -142,13 +142,25 @@ public class JoinRequestController {
     }
 
     private void loadData() {
+        hideMessage();
+        String errorMessage = null;
+
         try {
             availableGroupsCombo.setItems(FXCollections.observableArrayList(
                     joinRequestService.getGroupsAvailableToJoin()));
             setupGroupCombo();
+        } catch (JoinRequestException ex) {
+            errorMessage = ex.getMessage();
+        }
 
+        try {
             myRequestsTable.setItems(FXCollections.observableArrayList(joinRequestService.getMyRequests()));
+        } catch (JoinRequestException ex) {
+            myRequestsTable.setItems(FXCollections.observableArrayList());
+            errorMessage = ex.getMessage();
+        }
 
+        try {
             boolean canManage = joinRequestService.canManageJoinRequests();
             adminPanel.setVisible(canManage);
             adminPanel.setManaged(canManage);
@@ -156,16 +168,31 @@ public class JoinRequestController {
             if (canManage) {
                 pendingTable.setItems(FXCollections.observableArrayList(
                         joinRequestService.getPendingRequestsForAdmin()));
+            } else {
+                pendingTable.setItems(FXCollections.observableArrayList());
             }
+        } catch (JoinRequestException ex) {
+            adminPanel.setVisible(false);
+            adminPanel.setManaged(false);
+            pendingTable.setItems(FXCollections.observableArrayList());
+            errorMessage = ex.getMessage();
+        }
 
+        try {
             notificationsTable.setItems(FXCollections.observableArrayList(
                     joinRequestService.getMyNotifications()));
-
             int unread = joinRequestService.getUnreadNotificationCount();
             notificationBadge.setText("Unread notifications: " + unread);
-            hideMessage();
         } catch (JoinRequestException ex) {
-            showError(ex.getMessage());
+            notificationsTable.setItems(FXCollections.observableArrayList());
+            notificationBadge.setText("Unread notifications: 0");
+            errorMessage = ex.getMessage();
+        }
+
+        if (errorMessage != null) {
+            showError(errorMessage);
+        } else {
+            hideMessage();
         }
     }
 

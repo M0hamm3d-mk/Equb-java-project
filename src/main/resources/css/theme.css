@@ -1,0 +1,281 @@
+/* Digital Equb — global theme (amber / charcoal Ethiopian fintech identity) */
+
+.root {
+    -de-amber: #FFBF00;
+    -de-amber-dark: #E6AC00;
+    -de-amber-light: #FFD633;
+    -de-charcoal: #1C1C1E;
+    -de-soft-black: #2A2A2D;
+    -de-gray-100: #F5F5F7;
+    -de-gray-200: #E8E8ED;
+    -de-gray-500: #6B6B70;
+    -de-white: #FFFFFF;
+    -fx-font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+}
+
+/* Primary / secondary buttons */
+.btn-primary {
+    -fx-background-color: linear-gradient(to bottom, #FFD633, #FFBF00);
+    -fx-text-fill: #1C1C1E;
+    -fx-font-weight: bold;
+    -fx-font-size: 14px;
+    -fx-background-radius: 10;
+    -fx-padding: 12 28 12 28;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(255, 191, 0, 0.45), 12, 0.35, 0, 4);
+}
+
+.btn-primary:hover {
+    -fx-background-color: linear-gradient(to bottom, #FFE566, #FFD633);
+    -fx-scale-x: 1.02;
+    -fx-scale-y: 1.02;
+}
+
+.btn-secondary {
+    -fx-background-color: transparent;
+    -fx-text-fill: #FFBF00;
+    -fx-border-color: #FFBF00;
+    -fx-border-width: 2;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-font-weight: bold;
+    -fx-font-size: 14px;
+    -fx-padding: 10 26 10 26;
+    -fx-cursor: hand;
+}
+
+.btn-secondary:hover {
+    -fx-background-color: rgba(255, 191, 0, 0.12);
+}
+
+.btn-ghost-light {
+    -fx-background-color: transparent;
+    -fx-text-fill: white;
+    -fx-border-color: rgba(255, 255, 255, 0.65);
+    -fx-border-width: 1.5;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-font-size: 13px;
+    -fx-padding: 8 18 8 18;
+    -fx-cursor: hand;
+}
+
+.btn-ghost-light:hover {
+    -fx-background-color: rgba(255, 255, 255, 0.15);
+}
+
+.section-title {
+    -fx-font-size: 26px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1C1C1E;
+}
+
+.section-subtitle {
+    -fx-font-size: 14px;
+    -fx-text-fill: #6B6B70;
+    -fx-wrap-text: true;
+}
+
+.card-surface {
+    -fx-background-color: white;
+    -fx-background-radius: 16;
+    -fx-border-color: #E8E8ED;
+    -fx-border-radius: 16;
+    -fx-border-width: 1;
+    -fx-effect: dropshadow(gaussian, rgba(28, 28, 30, 0.08), 18, 0.2, 0, 6);
+}
+
+/* ——— App content pages (groups, payments, etc.) ——— */
+
+.app-page {
+    -fx-background-color: #F5F5F7;
+}
+
+.page-title {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1C1C1E;
+}
+
+.page-subtitle {
+    -fx-font-size: 13px;
+    -fx-text-fill: #6B6B70;
+    -fx-wrap-text: true;
+}
+
+.panel-title {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1C1C1E;
+}
+
+.panel-hint {
+    -fx-font-size: 11px;
+    -fx-text-fill: #6B6B70;
+}
+
+.side-panel {
+    -fx-background-color: white;
+    -fx-border-color: #E8E8ED;
+    -fx-border-width: 0 1 0 0;
+}
+
+.badge-admin {
+    -fx-text-fill: #CC9900;
+    -fx-font-weight: bold;
+}
+
+.badge-alert {
+    -fx-text-fill: #C0392B;
+    -fx-font-weight: bold;
+}
+
+.message-info {
+    -fx-text-fill: #2A2A2D;
+    -fx-wrap-text: true;
+}
+
+.message-error {
+    -fx-text-fill: #C0392B;
+    -fx-wrap-text: true;
+}
+
+.message-success {
+    -fx-text-fill: #1E8449;
+    -fx-wrap-text: true;
+}
+
+/* Form controls */
+.app-page .text-field,
+.app-page .password-field,
+.app-page .text-area,
+.app-page .combo-box {
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+    -fx-border-color: #E8E8ED;
+    -fx-border-width: 1;
+    -fx-padding: 6 10 6 10;
+}
+
+.app-page .text-field:focused,
+.app-page .password-field:focused,
+.app-page .text-area:focused,
+.app-page .combo-box:focused {
+    -fx-border-color: #FFBF00;
+}
+
+/* Action buttons */
+.btn-success {
+    -fx-background-color: linear-gradient(to bottom, #2ECC71, #27AE60);
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8;
+    -fx-padding: 8 16 8 16;
+    -fx-cursor: hand;
+}
+
+.btn-success:hover {
+    -fx-background-color: #58D68D;
+}
+
+.btn-danger {
+    -fx-background-color: linear-gradient(to bottom, #E74C3C, #C0392B);
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8;
+    -fx-padding: 8 16 8 16;
+    -fx-cursor: hand;
+}
+
+.btn-danger:hover {
+    -fx-background-color: #EC7063;
+}
+
+.btn-info {
+    -fx-background-color: linear-gradient(to bottom, #5DADE2, #2980B9);
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8;
+    -fx-padding: 8 16 8 16;
+    -fx-cursor: hand;
+}
+
+.btn-info:hover {
+    -fx-background-color: #85C1E9;
+}
+
+.btn-warning {
+    -fx-background-color: linear-gradient(to bottom, #F5B041, #E67E22);
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8;
+    -fx-padding: 8 16 8 16;
+    -fx-cursor: hand;
+}
+
+.btn-accent {
+    -fx-background-color: linear-gradient(to bottom, #FFD633, #FFBF00);
+    -fx-text-fill: #1C1C1E;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8;
+    -fx-padding: 8 16 8 16;
+    -fx-cursor: hand;
+}
+
+.btn-muted {
+    -fx-background-color: #E8E8ED;
+    -fx-text-fill: #2A2A2D;
+    -fx-background-radius: 8;
+    -fx-padding: 8 16 8 16;
+    -fx-cursor: hand;
+}
+
+.btn-muted:hover {
+    -fx-background-color: #D0D0D5;
+}
+
+/* Tables */
+.app-page .table-view {
+    -fx-background-color: white;
+    -fx-background-radius: 10;
+    -fx-border-color: #E8E8ED;
+    -fx-border-radius: 10;
+    -fx-border-width: 1;
+}
+
+.app-page .table-view .column-header-background {
+    -fx-background-color: #1C1C1E;
+    -fx-background-radius: 10 10 0 0;
+}
+
+.app-page .table-view .column-header {
+    -fx-background-color: transparent;
+    -fx-size: 36;
+}
+
+.app-page .table-view .column-header .label {
+    -fx-text-fill: #FFBF00;
+    -fx-font-weight: bold;
+    -fx-font-size: 12px;
+}
+
+.app-page .table-view .table-row-cell:odd {
+    -fx-background-color: #FAFAFC;
+}
+
+.app-page .table-view .table-row-cell:selected {
+    -fx-background-color: rgba(255, 191, 0, 0.22);
+}
+
+.app-page .table-view .table-row-cell:hover {
+    -fx-background-color: rgba(255, 191, 0, 0.1);
+}
+
+/* Hyperlinks in app */
+.app-page .hyperlink {
+    -fx-text-fill: #CC9900;
+}
+
+.app-page .hyperlink:hover {
+    -fx-text-fill: #FFBF00;
+}

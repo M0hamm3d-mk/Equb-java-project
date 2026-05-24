@@ -25,8 +25,33 @@ public class UserDAO {
             WHERE username = ?
             """;
 
+    private static final String FIND_BY_ID = """
+            SELECT id, username, email, password_hash, first_name, last_name, role, created_at
+            FROM users
+            WHERE id = ?
+            """;
+
+    private static final String UPDATE_PROFILE = """
+            UPDATE users
+            SET username = ?, first_name = ?, last_name = ?, email = ?
+            WHERE id = ?
+            """;
+
+    private static final String UPDATE_PASSWORD = """
+            UPDATE users
+            SET password_hash = ?
+            WHERE id = ?
+            """;
+
     private static final String EXISTS_USERNAME = "SELECT 1 FROM users WHERE username = ? LIMIT 1";
     private static final String EXISTS_EMAIL = "SELECT 1 FROM users WHERE email = ? LIMIT 1";
+    private static final String EXISTS_EMAIL_OTHER = """
+            SELECT 1 FROM users WHERE email = ? AND id <> ? LIMIT 1
+            """;
+
+    private static final String EXISTS_USERNAME_OTHER = """
+            SELECT 1 FROM users WHERE username = ? AND id <> ? LIMIT 1
+            """;
 
     public long insert(User user) throws SQLException {
         try (Connection conn = DatabaseConnection.getConnection();
@@ -73,6 +98,63 @@ public class UserDAO {
 
     public boolean existsByEmail(String email) throws SQLException {
         return exists(EXISTS_EMAIL, email);
+    }
+
+    public boolean existsByEmailForOtherUser(String email, long userId) throws SQLException {
+        try (Connection conn = DatabaseConnection.getConnection();
+             PreparedStatement ps = conn.prepareStatement(EXISTS_EMAIL_OTHER)) {
+            ps.setString(1, email.trim().toLowerCase());
+            ps.setLong(2, userId);
+            try (ResultSet rs = ps.executeQuery()) {
+                return rs.next();
+            }
+        }
+    }
+
+    public Optional<User> findById(long userId) throws SQLException {
+        try (Connection conn = DatabaseConnection.getConnection();
+             PreparedStatement ps = conn.prepareStatement(FIND_BY_ID)) {
+            ps.setLong(1, userId);
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    return Optional.of(mapRow(rs));
+                }
+                return Optional.empty();
+            }
+        }
+    }
+
+    public boolean existsByUsernameForOtherUser(String username, long userId) throws SQLException {
+        try (Connection conn = DatabaseConnection.getConnection();
+             PreparedStatement ps = conn.prepareStatement(EXISTS_USERNAME_OTHER)) {
+            ps.setString(1, username.trim());
+            ps.setLong(2, userId);
+            try (ResultSet rs = ps.executeQuery()) {
+                return rs.next();
+            }
+        }
+    }
+
+    public void updateProfile(long userId, String username, String firstName, String lastName, String email)
+            throws SQLException {
+        try (Connection conn = DatabaseConnection.getConnection();
+             PreparedStatement ps = conn.prepareStatement(UPDATE_PROFILE)) {
+            ps.setString(1, username);
+            ps.setString(2, firstName);
+            ps.setString(3, lastName);
+            ps.setString(4, email);
+            ps.setLong(5, userId);
+            ps.executeUpdate();
+        }
+    }
+
+    public void updatePassword(long userId, String passwordHash) throws SQLException {
+        try (Connection conn = DatabaseConnection.getConnection();
+             PreparedStatement ps = conn.prepareStatement(UPDATE_PASSWORD)) {
+            ps.setString(1, passwordHash);
+            ps.setLong(2, userId);
+            ps.executeUpdate();
+        }
     }
 
     private boolean exists(String sql, String value) throws SQLException {

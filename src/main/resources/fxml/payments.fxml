@@ -14,6 +14,7 @@
 
 <BorderPane xmlns:fx="http://javafx.com/fxml"
             fx:controller="com.digitalequb.controller.PaymentController"
+            styleClass="app-page"
             prefWidth="960"
             prefHeight="640">
 
@@ -22,21 +23,21 @@
             <padding>
                 <Insets top="10" right="10" bottom="10" left="10"/>
             </padding>
-            <Label text="Payment Management" style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+            <Label text="Payment Management" styleClass="page-title"/>
             <Label text="Submit payment proof (screenshot). Group Admin approves before it counts as paid."
-                   wrapText="true" style="-fx-text-fill: #555;"/>
+                   wrapText="true" styleClass="page-subtitle"/>
             <Label fx:id="messageLabel" visible="false" wrapText="true"/>
         </VBox>
     </top>
 
     <left>
         <VBox spacing="10" prefWidth="300" minWidth="300" maxWidth="300"
-              style="-fx-background-color: #f4f6f7;">
+              styleClass="side-panel">
             <padding>
                 <Insets top="12" right="12" bottom="12" left="12"/>
             </padding>
 
-            <Label text="Submit Payment Proof" style="-fx-font-weight: bold;"/>
+            <Label text="Submit Payment Proof" styleClass="panel-title"/>
 
             <GridPane hgap="10" vgap="8">
                 <columnConstraints>
@@ -57,16 +58,16 @@
             <Label text="Screenshot proof:"/>
             <HBox spacing="8">
                 <Label fx:id="screenshotLabel" text="No file" wrapText="true" HBox.hgrow="ALWAYS"/>
-                <Button fx:id="browseScreenshotButton" text="Browse..."/>
+                <Button fx:id="browseScreenshotButton" text="Browse..." styleClass="btn-muted"/>
             </HBox>
 
             <Button fx:id="submitPaymentButton" text="Submit for Approval" maxWidth="Infinity"
-                    style="-fx-background-color: #27ae60; -fx-text-fill: white;"/>
+                    styleClass="btn-success"/>
 
-            <Label text="Track Unpaid (approved only)" style="-fx-font-weight: bold;"/>
+            <Label text="Track Unpaid (approved only)" styleClass="panel-title"/>
             <HBox spacing="8">
                 <TextField fx:id="unpaidRoundField" promptText="Round #" prefWidth="100"/>
-                <Button fx:id="loadUnpaidButton" text="Load Unpaid"/>
+                <Button fx:id="loadUnpaidButton" text="Load Unpaid" styleClass="btn-muted"/>
             </HBox>
         </VBox>
     </left>
@@ -78,11 +79,11 @@
             </padding>
 
             <HBox spacing="8">
-                <Button fx:id="loadMyHistoryButton" text="My Payment History"/>
-                <Button fx:id="loadGroupHistoryButton" text="Group Payment History"/>
+                <Button fx:id="loadMyHistoryButton" text="My Payment History" styleClass="btn-muted"/>
+                <Button fx:id="loadGroupHistoryButton" text="Group Payment History" styleClass="btn-muted"/>
             </HBox>
 
-            <Label text="Payment History" style="-fx-font-weight: bold;"/>
+            <Label text="Payment History" styleClass="panel-title"/>
             <TableView fx:id="historyTable" prefHeight="200">
                 <columns>
                     <TableColumn fx:id="colHistoryGroup" text="Group" prefWidth="120"/>
@@ -96,13 +97,11 @@
             </TableView>
 
             <VBox fx:id="adminPanel" spacing="8" visible="false" managed="false">
-                <Label text="Pending Payments (Group Admin)" style="-fx-font-weight: bold;"/>
+                <Label text="Pending Payments (Group Admin)" styleClass="panel-title"/>
                 <HBox spacing="8">
-                    <Button fx:id="openScreenshotButton" text="Open Screenshot"/>
-                    <Button fx:id="approvePaymentButton" text="Approve"
-                            style="-fx-background-color: #27ae60; -fx-text-fill: white;"/>
-                    <Button fx:id="rejectPaymentButton" text="Reject"
-                            style="-fx-background-color: #c0392b; -fx-text-fill: white;"/>
+                    <Button fx:id="openScreenshotButton" text="Open Screenshot" styleClass="btn-info"/>
+                    <Button fx:id="approvePaymentButton" text="Approve" styleClass="btn-success"/>
+                    <Button fx:id="rejectPaymentButton" text="Reject" styleClass="btn-danger"/>
                 </HBox>
                 <TableView fx:id="pendingPaymentsTable" VBox.vgrow="ALWAYS">
                     <columns>
@@ -122,7 +121,7 @@
             <padding>
                 <Insets top="10" right="10" bottom="10" left="10"/>
             </padding>
-            <Label text="Unpaid Members (no approved payment for round)" style="-fx-font-weight: bold;"/>
+            <Label text="Unpaid Members (no approved payment for round)" styleClass="panel-title"/>
             <TableView fx:id="unpaidTable" prefHeight="140">
                 <columns>
                     <TableColumn fx:id="colUnpaidUsername" text="Username" prefWidth="140"/>

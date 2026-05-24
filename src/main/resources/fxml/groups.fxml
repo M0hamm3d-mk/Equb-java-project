@@ -13,6 +13,7 @@
 
 <BorderPane xmlns:fx="http://javafx.com/fxml"
             fx:controller="com.digitalequb.controller.GroupController"
+            styleClass="app-page"
             prefWidth="960"
             prefHeight="640">
 
@@ -21,14 +22,14 @@
             <padding>
                 <Insets top="10" right="10" bottom="10" left="10"/>
             </padding>
-            <Label text="Equb Group Management" style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+            <Label text="Equb Group Management" styleClass="page-title"/>
             <Label fx:id="appAdminBadge" visible="false" managed="false"
                    text="App Admin — full control over all groups"
-                   style="-fx-text-fill: #c0392b; -fx-font-weight: bold;"/>
+                   styleClass="badge-admin"/>
             <HBox spacing="8">
                 <TextField fx:id="searchField" promptText="Search by group name or description" prefWidth="350"/>
-                <Button fx:id="searchButton" text="Search"/>
-                <Button fx:id="refreshButton" text="Refresh All"/>
+                <Button fx:id="searchButton" text="Search" styleClass="btn-muted"/>
+                <Button fx:id="refreshButton" text="Refresh All" styleClass="btn-muted"/>
             </HBox>
             <Label fx:id="messageLabel" visible="false" wrapText="true"/>
         </VBox>
@@ -36,14 +37,14 @@
 
     <left>
         <VBox spacing="8" prefWidth="260" minWidth="260" maxWidth="260"
-              style="-fx-background-color: #f4f6f7;">
+              styleClass="side-panel">
             <padding>
                 <Insets top="10" right="10" bottom="10" left="10"/>
             </padding>
-            <Label text="Edit Group (manage)" style="-fx-font-weight: bold;"/>
+            <Label text="Edit Group (manage)" styleClass="panel-title"/>
             <Label fx:id="createInfoLabel" wrapText="true"
                    text="New groups: use Group Requests in the sidebar (National ID + application letter required)."
-                   style="-fx-text-fill: #555; -fx-font-size: 11px;"/>
+                   styleClass="panel-hint"/>
             <Label text="Group name:"/>
             <TextField fx:id="groupNameField" promptText="e.g. Family Savings"/>
             <Label text="Description:"/>
@@ -53,11 +54,11 @@
             <Label text="Max members:"/>
             <TextField fx:id="maxMembersField" promptText="e.g. 10"/>
             <Button fx:id="createButton" text="Create Group" maxWidth="Infinity" visible="false" managed="false"
-                    style="-fx-background-color: #27ae60; -fx-text-fill: white;"/>
+                    styleClass="btn-success"/>
             <Button fx:id="updateGroupButton" text="Update Selected Group" maxWidth="Infinity" visible="false" managed="false"
-                    style="-fx-background-color: #2980b9; -fx-text-fill: white;"/>
+                    styleClass="btn-info"/>
             <Button fx:id="deleteGroupButton" text="Delete Selected Group" maxWidth="Infinity" visible="false" managed="false"
-                    style="-fx-background-color: #c0392b; -fx-text-fill: white;"/>
+                    styleClass="btn-danger"/>
         </VBox>
     </left>
 
@@ -67,10 +68,10 @@
                 <Insets top="10" right="10" bottom="10" left="10"/>
             </padding>
             <HBox spacing="8">
-                <Button fx:id="joinButton" text="Request to Join"/>
-                <Button fx:id="viewMembersButton" text="View Members"/>
+                <Button fx:id="joinButton" text="Request to Join" styleClass="btn-accent"/>
+                <Button fx:id="viewMembersButton" text="View Members" styleClass="btn-muted"/>
                 <Button fx:id="removeMemberButton" text="Remove Selected Member" visible="false" managed="false"
-                        style="-fx-background-color: #e67e22; -fx-text-fill: white;"/>
+                        styleClass="btn-warning"/>
             </HBox>
             <TableView fx:id="groupsTable" VBox.vgrow="ALWAYS">
                 <columns>
@@ -88,7 +89,7 @@
             <padding>
                 <Insets top="10" right="10" bottom="10" left="10"/>
             </padding>
-            <Label text="Group Members" style="-fx-font-weight: bold;"/>
+            <Label text="Group Members" styleClass="panel-title"/>
             <TableView fx:id="membersTable" prefHeight="180">
                 <columns>
                     <TableColumn fx:id="colMemberUsername" text="Username" prefWidth="120"/>

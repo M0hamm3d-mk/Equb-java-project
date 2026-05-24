@@ -53,7 +53,7 @@ public class PaymentDAO {
             """;
 
     private static final String HISTORY_BY_USER = """
-            SELECT """ + PAYMENT_SELECT + """
+            SELECT """ + " " + PAYMENT_SELECT + """
             FROM payments p
             INNER JOIN users u ON u.id = p.user_id
             INNER JOIN equb_groups g ON g.id = p.group_id
@@ -63,7 +63,7 @@ public class PaymentDAO {
             """;
 
     private static final String HISTORY_BY_GROUP = """
-            SELECT """ + PAYMENT_SELECT + """
+            SELECT """ + " " + PAYMENT_SELECT + """
             FROM payments p
             INNER JOIN users u ON u.id = p.user_id
             INNER JOIN equb_groups g ON g.id = p.group_id
@@ -73,7 +73,7 @@ public class PaymentDAO {
             """;
 
     private static final String FIND_BY_ID = """
-            SELECT """ + PAYMENT_SELECT + """
+            SELECT """ + " " + PAYMENT_SELECT + """
             FROM payments p
             INNER JOIN users u ON u.id = p.user_id
             INNER JOIN equb_groups g ON g.id = p.group_id
@@ -82,7 +82,7 @@ public class PaymentDAO {
             """;
 
     private static final String PENDING_FOR_GROUP_ADMIN = """
-            SELECT """ + PAYMENT_SELECT + """
+            SELECT """ + " " + PAYMENT_SELECT + """
             FROM payments p
             INNER JOIN users u ON u.id = p.user_id
             INNER JOIN equb_groups g ON g.id = p.group_id
@@ -95,7 +95,7 @@ public class PaymentDAO {
             """;
 
     private static final String PENDING_FOR_APP_ADMIN = """
-            SELECT """ + PAYMENT_SELECT + """
+            SELECT """ + " " + PAYMENT_SELECT + """
             FROM payments p
             INNER JOIN users u ON u.id = p.user_id
             INNER JOIN equb_groups g ON g.id = p.group_id

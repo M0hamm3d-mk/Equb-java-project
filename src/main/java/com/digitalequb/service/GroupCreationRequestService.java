@@ -50,7 +50,7 @@ public class GroupCreationRequestService {
 
             requestDAO.insert(request);
         } catch (SQLException e) {
-            throw new GroupCreationRequestException("Failed to submit group creation request.");
+            throw mapSqlException("Failed to submit group creation request", e);
         }
     }
 
@@ -81,7 +81,7 @@ public class GroupCreationRequestService {
         } catch (GroupException e) {
             throw new GroupCreationRequestException(e.getMessage());
         } catch (SQLException e) {
-            throw new GroupCreationRequestException("Failed to approve group creation request.");
+            throw mapSqlException("Failed to approve group creation request", e);
         }
     }
 
@@ -98,7 +98,7 @@ public class GroupCreationRequestService {
 
             requestDAO.updateReview(requestId, GroupCreationRequestStatus.REJECTED, reviewMessage);
         } catch (SQLException e) {
-            throw new GroupCreationRequestException("Failed to reject group creation request.");
+            throw mapSqlException("Failed to reject group creation request", e);
         }
     }
 
@@ -106,7 +106,7 @@ public class GroupCreationRequestService {
         try {
             return requestDAO.findMyRequests(requireLoggedInUser().getId());
         } catch (SQLException e) {
-            throw new GroupCreationRequestException("Failed to load your requests.");
+            throw mapSqlException("Failed to load your requests", e);
         }
     }
 
@@ -115,7 +115,7 @@ public class GroupCreationRequestService {
         try {
             return requestDAO.findPendingAll();
         } catch (SQLException e) {
-            throw new GroupCreationRequestException("Failed to load pending requests.");
+            throw mapSqlException("Failed to load pending requests", e);
         }
     }
 
@@ -152,5 +152,14 @@ public class GroupCreationRequestService {
     private User requireLoggedInUser() throws GroupCreationRequestException {
         return SessionManager.getInstance().getCurrentUser()
                 .orElseThrow(() -> new GroupCreationRequestException("You must be logged in."));
+    }
+
+    private GroupCreationRequestException mapSqlException(String action, SQLException e) {
+        String detail = e.getMessage() != null ? e.getMessage() : "Unknown database error";
+        if (detail.contains("group_creation_requests") && detail.contains("doesn't exist")) {
+            return new GroupCreationRequestException(
+                    "Database not updated. In phpMyAdmin run: database/apply_missing_tables.sql");
+        }
+        return new GroupCreationRequestException(action + ": " + detail);
     }
 }

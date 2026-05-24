@@ -6,4 +6,9 @@ public class AdminDashboardController extends BaseDashboardController {
     protected String getDashboardHeader() {
         return "Admin Dashboard";
     }
+
+    @Override
+    protected boolean isAdminDashboard() {
+        return true;
+    }
 }

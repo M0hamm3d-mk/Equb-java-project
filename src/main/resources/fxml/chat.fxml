@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.digitalequb.controller.ChatController"
+            styleClass="app-page"
+            prefWidth="960"
+            prefHeight="640">
+
+    <top>
+        <VBox spacing="8" styleClass="card-surface">
+            <padding>
+                <Insets top="12" right="12" bottom="12" left="12"/>
+            </padding>
+            <Label text="Group Chat" styleClass="page-title"/>
+            <Label text="Only group members can chat. Share files (images, PDF, DOC, TXT, ZIP) with optional caption."
+                   wrapText="true" styleClass="page-subtitle"/>
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Label text="Group:" styleClass="panel-title"/>
+                <ComboBox fx:id="groupCombo" promptText="Select your group" prefWidth="280"/>
+                <Button fx:id="refreshButton" text="Refresh Now" styleClass="btn-muted"/>
+                <Button fx:id="openAttachmentButton" text="Open Selected File" styleClass="btn-info"/>
+                <Label fx:id="chatStatusLabel" text="" styleClass="panel-hint"/>
+            </HBox>
+            <Label fx:id="messageLabel" visible="false" wrapText="true"/>
+        </VBox>
+    </top>
+
+    <center>
+        <VBox spacing="0" styleClass="card-surface">
+            <padding>
+                <Insets top="8" right="12" bottom="8" left="12"/>
+            </padding>
+            <ListView fx:id="messagesList" VBox.vgrow="ALWAYS"
+                      style="-fx-background-color: #FAFAFC; -fx-background-insets: 0;"/>
+        </VBox>
+    </center>
+
+    <bottom>
+        <VBox spacing="8" styleClass="card-surface">
+            <padding>
+                <Insets top="12" right="12" bottom="12" left="12"/>
+            </padding>
+            <Label text="Message or file caption (Enter to send, Shift+Enter for new line):" styleClass="panel-title"/>
+            <HBox spacing="8" alignment="CENTER_LEFT">
+                <Label fx:id="attachmentLabel" text="No file attached" wrapText="true" HBox.hgrow="ALWAYS"
+                       styleClass="panel-hint"/>
+                <Button fx:id="browseFileButton" text="Attach File..." styleClass="btn-muted"/>
+                <Button fx:id="clearFileButton" text="Clear" styleClass="btn-muted"/>
+            </HBox>
+            <HBox spacing="10" alignment="BOTTOM_CENTER">
+                <TextArea fx:id="messageInput" promptText="Type a message or caption for your file..."
+                          prefRowCount="3" wrapText="true" HBox.hgrow="ALWAYS"/>
+                <Button fx:id="sendButton" text="Send"
+                        prefWidth="90" prefHeight="60"
+                        styleClass="btn-info"/>
+            </HBox>
+        </VBox>
+    </bottom>
+</BorderPane>
+

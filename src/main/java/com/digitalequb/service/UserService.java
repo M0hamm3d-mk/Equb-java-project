@@ -5,6 +5,7 @@ import com.digitalequb.model.Role;
 import com.digitalequb.model.User;
 import com.digitalequb.util.PasswordHasher;
 import com.digitalequb.util.SessionManager;
+import com.digitalequb.util.ValidationUtil;
 
 import java.sql.SQLException;
 import java.util.Optional;
@@ -93,10 +94,13 @@ public class UserService {
         if (username == null || username.isBlank()) {
             throw new AuthException("Username is required.");
         }
+        if (!ValidationUtil.isValidUsername(username)) {
+            throw new AuthException("Username must be 3–30 characters: letters, numbers, underscore only.");
+        }
         if (email == null || email.isBlank()) {
             throw new AuthException("Email is required.");
         }
-        if (!email.contains("@")) {
+        if (!ValidationUtil.isValidEmail(email)) {
             throw new AuthException("Invalid email format.");
         }
         if (password == null || password.length() < 6) {

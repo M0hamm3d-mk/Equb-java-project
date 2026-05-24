@@ -6,6 +6,7 @@
 
 <BorderPane xmlns:fx="http://javafx.com/fxml"
             fx:controller="com.digitalequb.controller.GroupCreationRequestController"
+            styleClass="app-page"
             prefWidth="960"
             prefHeight="640">
 
@@ -14,11 +15,11 @@
             <padding>
                 <Insets top="10" right="10" bottom="10" left="10"/>
             </padding>
-            <Label text="Group Creation Requests" style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+            <Label text="Group Creation Requests" styleClass="page-title"/>
             <Label text="Members submit requests with National ID and application letter. System Admin approves to create the group."
-                   wrapText="true" style="-fx-text-fill: #555;"/>
+                   wrapText="true" styleClass="page-subtitle"/>
             <HBox spacing="8">
-                <Button fx:id="refreshButton" text="Refresh"/>
+                <Button fx:id="refreshButton" text="Refresh" styleClass="btn-muted"/>
             </HBox>
             <Label fx:id="messageLabel" visible="false" wrapText="true"/>
         </VBox>
@@ -30,7 +31,7 @@
                 <padding>
                     <Insets top="10" right="10" bottom="10" left="10"/>
                 </padding>
-                <Label text="Submit New Group Request" style="-fx-font-weight: bold;"/>
+                <Label text="Submit New Group Request" styleClass="panel-title"/>
                 <Label text="Group name:"/>
                 <TextField fx:id="groupNameField" promptText="e.g. Teachers Savings"/>
                 <Label text="Description:"/>
@@ -45,11 +46,10 @@
                 <Label text="National ID / supporting document:"/>
                 <HBox spacing="8">
                     <Label fx:id="nationalIdLabel" text="No file selected" wrapText="true" HBox.hgrow="ALWAYS"/>
-                    <Button fx:id="browseNationalIdButton" text="Browse..."/>
+                    <Button fx:id="browseNationalIdButton" text="Browse..." styleClass="btn-muted"/>
                 </HBox>
-                <Button fx:id="submitRequestButton" text="Submit Request"
-                        style="-fx-background-color: #27ae60; -fx-text-fill: white;"/>
-                <Label text="My Requests" style="-fx-font-weight: bold;"/>
+                <Button fx:id="submitRequestButton" text="Submit Request" styleClass="btn-success"/>
+                <Label text="My Requests" styleClass="panel-title"/>
                 <TableView fx:id="myRequestsTable" VBox.vgrow="ALWAYS">
                     <columns>
                         <TableColumn fx:id="colMyGroupName" text="Group Name" prefWidth="140"/>
@@ -63,14 +63,12 @@
                 <padding>
                     <Insets top="10" right="10" bottom="10" left="10"/>
                 </padding>
-                <Label text="Pending Requests (System Admin)" style="-fx-font-weight: bold;"/>
+                <Label text="Pending Requests (System Admin)" styleClass="panel-title"/>
                 <HBox spacing="8">
-                    <Button fx:id="openNationalIdButton" text="Open National ID"/>
-                    <Button fx:id="viewLetterButton" text="View Application Letter"/>
-                    <Button fx:id="approveButton" text="Approve"
-                            style="-fx-background-color: #27ae60; -fx-text-fill: white;"/>
-                    <Button fx:id="rejectButton" text="Reject"
-                            style="-fx-background-color: #c0392b; -fx-text-fill: white;"/>
+                    <Button fx:id="openNationalIdButton" text="Open National ID" styleClass="btn-info"/>
+                    <Button fx:id="viewLetterButton" text="View Application Letter" styleClass="btn-muted"/>
+                    <Button fx:id="approveButton" text="Approve" styleClass="btn-success"/>
+                    <Button fx:id="rejectButton" text="Reject" styleClass="btn-danger"/>
                 </HBox>
                 <TableView fx:id="pendingTable" VBox.vgrow="ALWAYS">
                     <columns>

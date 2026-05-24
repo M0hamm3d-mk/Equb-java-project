@@ -14,6 +14,7 @@
 
 <BorderPane xmlns:fx="http://javafx.com/fxml"
             fx:controller="com.digitalequb.controller.RoundController"
+            styleClass="app-page"
             prefWidth="960"
             prefHeight="640">
 
@@ -22,20 +23,20 @@
             <padding>
                 <Insets top="10" right="10" bottom="10" left="10"/>
             </padding>
-            <Label text="Equb Rounds &amp; Winner Selection" style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
-            <Label fx:id="statsLabel" text="Completed rounds: 0" style="-fx-text-fill: #555;"/>
+            <Label text="Equb Rounds &amp; Winner Selection" styleClass="page-title"/>
+            <Label fx:id="statsLabel" text="Completed rounds: 0" styleClass="page-subtitle"/>
             <Label fx:id="messageLabel" visible="false" wrapText="true"/>
         </VBox>
     </top>
 
     <left>
         <VBox spacing="10" prefWidth="300" minWidth="300" maxWidth="300"
-              style="-fx-background-color: #f4f6f7;">
+              styleClass="side-panel">
             <padding>
                 <Insets top="12" right="12" bottom="12" left="12"/>
             </padding>
 
-            <Label text="Round Management" style="-fx-font-weight: bold;"/>
+            <Label text="Round Management" styleClass="panel-title"/>
 
             <GridPane hgap="10" vgap="8">
                 <Label text="Group:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
@@ -46,15 +47,15 @@
             </GridPane>
 
             <Button fx:id="generateRoundButton" text="Generate Next Round" maxWidth="Infinity"
-                    style="-fx-background-color: #2980b9; -fx-text-fill: white;"/>
+                    styleClass="btn-info"/>
             <Button fx:id="selectWinnerButton" text="Select Winner (Random)" maxWidth="Infinity"
-                    style="-fx-background-color: #8e44ad; -fx-text-fill: white;"/>
-            <Button fx:id="loadRoundsButton" text="Refresh Rounds" maxWidth="Infinity"/>
+                    styleClass="btn-accent"/>
+            <Button fx:id="loadRoundsButton" text="Refresh Rounds" maxWidth="Infinity" styleClass="btn-muted"/>
             <Button fx:id="loadEligibleButton" text="Load Eligible Members" maxWidth="Infinity"
-                    style="-fx-background-color: #16a085; -fx-text-fill: white;"/>
+                    styleClass="btn-success"/>
 
             <Label text="Eligible = paid for round + never won before" wrapText="true"
-                   style="-fx-font-size: 11px; -fx-text-fill: #666;"/>
+                   styleClass="panel-hint"/>
         </VBox>
     </left>
 
@@ -63,7 +64,7 @@
             <padding>
                 <Insets top="10" right="10" bottom="10" left="10"/>
             </padding>
-            <Label text="Rounds (completed &amp; pending)" style="-fx-font-weight: bold;"/>
+            <Label text="Rounds (completed &amp; pending)" styleClass="panel-title"/>
             <TableView fx:id="roundsTable" VBox.vgrow="ALWAYS">
                 <columns>
                     <TableColumn fx:id="colRoundNumber" text="Round" prefWidth="70"/>
@@ -80,7 +81,7 @@
             <padding>
                 <Insets top="10" right="10" bottom="10" left="10"/>
             </padding>
-            <Label text="Eligible Members (can win this round)" style="-fx-font-weight: bold;"/>
+            <Label text="Eligible Members (can win this round)" styleClass="panel-title"/>
             <TableView fx:id="eligibleTable" prefHeight="160">
                 <columns>
                     <TableColumn fx:id="colEligibleUsername" text="Username" prefWidth="140"/>
